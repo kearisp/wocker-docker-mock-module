@@ -8,7 +8,7 @@
 
 [![npm total downloads](https://img.shields.io/npm/dt/@wocker/docker-mock-module.svg)](https://www.npmjs.com/package/@wocker/docker-mock-module)
 [![bundle size](https://img.shields.io/bundlephobia/minzip/@wocker/docker-mock-module)](https://bundlephobia.com/package/@wocker/docker-mock-module)
-![Coverage](https://gist.githubusercontent.com/kearisp/f17f46c6332ea3bb043f27b0bddefa9f/raw/coverage-wocker-docker-mock-module-latest.svg)
+[![Coverage](https://gist.githubusercontent.com/kearisp/f17f46c6332ea3bb043f27b0bddefa9f/raw/coverage-wocker-docker-mock-module-latest.svg)](https://github.com/kearisp/wocker-docker-mock-module/actions/workflows/publish-latest.yml)
 
 ## Installation
 
