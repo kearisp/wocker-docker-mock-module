@@ -1,7 +1,7 @@
 {
     "name": "@wocker/docker-mock-module",
     "type": "commonjs",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "author": "Kris Papercut <krispcut@gmail.com>",
     "description": "Docker mock module for wocker",
     "license": "MIT",
@@ -27,7 +27,7 @@
         "make-coverage-badge": "make-coverage-badge"
     },
     "dependencies": {
-        "docker-modem-mock": "^0.0.15"
+        "docker-modem-mock": "^1.0.0"
     },
     "peerDependencies": {
         "@wocker/core": "^1.0.31",

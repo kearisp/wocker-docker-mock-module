@@ -7,13 +7,13 @@ on:
           - reopened
           - synchronize
         paths:
-          - src
+          - src/**
           - package.json
           - tsconfig.json
 
 jobs:
     publish-beta:
-        name: Publish beta
+        name: Publish prerelease
         runs-on: ubuntu-latest
         environment: publish
         permissions:
@@ -29,29 +29,18 @@ jobs:
                 node-version: 24
                 registry-url: 'https://registry.npmjs.org'
 
-          - name: Setup beta version
-            uses: kearisp/npm-version-action@beta
-            with:
-                tag: beta
+          - name: Resolve prerelease tag
+            id: prerelease
+            uses: kearisp/wocker-area/.github/actions/prerelease-tag@master
 
-          - name: Setup core version
-            uses: kearisp/npm-setup-deps-action@beta
+          - name: Setup ${{ steps.prerelease.outputs.tag }} version
+            uses: kearisp/npm-version-action@v0.0.4
             with:
-                package: "@wocker/core"
-                tag: "beta"
-                overrides: "@wocker/testing"
-
-          - name: Setup docker-module version
-            uses: kearisp/npm-setup-deps-action@beta
-            with:
-                package: "@wocker/docker-module"
-                tag: "beta"
-
-          - name: Setup testing version
-            uses: kearisp/npm-setup-deps-action@beta
-            with:
-                package: "@wocker/testing"
-                tag: "beta"
+                tag: ${{ steps.prerelease.outputs.tag }}
+                dependencies: |
+                    @wocker/core: @wocker/testing
+                    @wocker/docker-module
+                    @wocker/testing
 
           - name: Cache dependencies
             uses: actions/cache@v6
@@ -66,21 +55,22 @@ jobs:
             run: npm install
 
           - name: Test
-            uses: ./.github/actions/test
+            uses: kearisp/wocker-area/.github/actions/test@master
             timeout-minutes: 2
             with:
-                version: "beta"
+                version: ${{ steps.prerelease.outputs.tag }}
                 gist_token: ${{ secrets.GIST_TOKEN }}
                 gist_id: ${{ secrets.GIST_ID }}
 
           - name: Setup readme
-            uses: ./.github/actions/setup-readme
+            uses: kearisp/wocker-area/.github/actions/setup-readme@master
             with:
                 branch_name: ${{ github.head_ref || github.ref }}
+                tag: ${{ steps.prerelease.outputs.tag }}
 
-          - name: Publish beta to NPM
+          - name: Publish ${{ steps.prerelease.outputs.tag }} to NPM
             if: ${{ github.repository_owner == 'kearisp' }}
             shell: bash
             env:
                 NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
-            run: npm publish --provenance --tag beta --access public
+            run: npm publish --provenance --tag ${{ steps.prerelease.outputs.tag }} --access public
